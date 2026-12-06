@@ -1,285 +1,202 @@
-# What 59,197 articles with Prabowo in the headline show
+# Use case Prabowo: What headlines containing 'Prabowo' covered, October 2024 to November 2026
 
-Using `news-watch`, I collected and cleaned **59,197 article records from 53
-Indonesian news sources whose headlines name Prabowo Subianto**. The collection
-runs from his inauguration on 20 October 2024 to 14 August 2026. That gives 23
-calendar-month buckets, although the first and last months are partial.
+Last updated **6 December 2026**. Data to **30 November 2026**.
 
-This is not a census of everything those portals published, nor is it all
-coverage of the administration. It is a deliberately narrower object: retrieved
-articles that put `prabowo` in the headline. Within the 43,500 records assigned
-to a model-generated topic, foreign relations and state visits is the largest
-theme at 19.0%. Across the full corpus, the sentiment model labels 50.6% of
-records neutral. Law enforcement, corruption and the judiciary is the only
-theme with a negative plurality. A person co-mention network also shows stronger
-normalized overlap among a selected group of business figures than among
-selected senior politicians.
+Foreign relations was the largest theme among the articles the topic model assigned to a topic. But from August to November 2026, the same 12 outlets returned about half as many foreign-relations articles per month as from November 2024 to July 2026. Energy (mostly forest and land fires), law enforcement (mostly an alleged illegal wiretapping of the president’s telephone) and party politics (largely the vice-presidential succession after Gibran Rakabuming Raka’s resignation) averaged more. With only 12 outlets, the intervals for these comparisons are probably too narrow.
 
-Those findings come with limits. The topic model left 15,697 records unassigned,
-search access varied sharply between portals, and the sentiment classifier was
-not trained on news. The numbers describe this retrieved corpus, not public
-opinion, policy performance, or the full Indonesian news ecosystem.
+The collection covers 71,015 articles from 56 outlets, from 20 October 2024, the day Prabowo Subianto took office, through 30 November 2026; 19,827 of them (27.9%) received no topic. A headline search misses some coverage and can catch stories about other people named Prabowo; [Coverage and limits](#coverage-and-limits) explains both.
 
-*Published on Indonesia's 81st Independence Day. Selamat Hari Kemerdekaan.*
+## After July 2026, foreign relations fell and three themes rose
 
-## What the corpus measures
+For the same 12 outlets, the *constant panel* searched in every month, none of the four intervals crosses 1 ([Coverage and limits](#coverage-and-limits) explains why comparisons use the panel).
 
-Prabowo was inaugurated on 20 October 2024 and announced the Kabinet Merah Putih
-that evening. Starting on inauguration day keeps campaign and transition
-coverage outside the window. It also explains why cabinet coverage is unusually
-high in the first, partial month.
+![Ratios of monthly articles, August to November 2026 against November 2024 to July 2026, for the 12-outlet panel. Foreign relations lies below the same-monthly-average line at 0.48; energy, mining and environment (2.60), law enforcement (1.51) and party politics as assigned (1.49) lie above it, and no interval crosses the line.](assets/prabowo/theme_change_ratio.png)
 
-A record enters the corpus only when its title contains a standalone mention of
-`prabowo`, matched without regard to case. The search ran against 74 stable
-registry entries that supported keyword search; 53 sources contributed records
-that survived cleaning.
+The intervals come from 2,000 resamples of whole outlets; with only 12 outlets to resample, intervals of this kind tend to be too narrow. The Kompas search reached a page cap and left more results unread after August, so the comparison was repeated without Kompas and without the four KG Media outlets (Kompas, Kontan, Grid and Tribunnews); each interval stayed on the same side of 1.
 
-The title rule gives the study a clear boundary, but it has a substantial cost.
-Of 90,515 records that fell inside the date window and had unique links, 29,561
-were excluded because they mentioned Prabowo only in the body. Another 2,308 of
-those excluded records named a flagship programme such as Sekolah Rakyat or MBG
-in the title without naming him there.
+| Theme | Constant panel (95% interval) | Without Kompas | Without KG Media | Without other-name headlines |
+|---|---:|---:|---:|---:|
+| Foreign relations | 0.48 (0.41 to 0.57) | 0.52 (0.42 to 0.59) | 0.50 (0.40 to 0.58) | unchanged |
+| Energy, mining and environment | 2.60 (2.08 to 3.38) | 2.75 (2.03 to 3.57) | 2.78 (1.94 to 3.72) | unchanged |
+| Law enforcement | 1.51 (1.13 to 2.10) | 1.81 (1.44 to 2.26) | 1.81 (1.43 to 2.27) | 1.45 (1.08 to 2.01) |
+| Party politics, as assigned | 1.49 (1.21 to 1.90) | 1.63 (1.27 to 2.03) | 1.60 (1.22 to 2.01) | unchanged |
 
-I read an exploratory sample of 40 title-excluded records using seed 42. Ten were
-genuine coverage of Prabowo or his programmes, four were arguable, and 26 used
-his name mainly as context for the current administration. The sample is too
-small to estimate the whole excluded pool precisely. It does show why a simple
-word rule could not separate central coverage from era context reliably.
+To see which stories lay behind the ratios, we read the panel articles from the collection that began on 17 August 2026 (*the extension set*). Energy, mining and environment rose mostly through coverage of forest and land fires, which supplied 459 of the theme’s 733 panel articles in the extension set. Law enforcement rose almost entirely in November 2026: 417 of its 549 panel articles there cover an alleged illegal wiretapping of the president’s telephone. Party politics rose largely through the succession of the vice president; [how those stories are classified](#the-leading-theme-depends-on-how-succession-coverage-is-classified) matters for its rise and its rank.
 
-After cleaning, 43,500 records received one of 111 topics. The remaining 15,697,
-or 26.5%, fell into the model's outlier category. Every theme percentage below
-therefore uses the assigned set as its denominator.
+**As reported 3 November 2026**, the national police’s criminal investigation agency named Listyo Sigit Prabowo, a former national police chief, a suspect (*ditetapkan tersangka*) in that alleged wiretapping case. A suspect designation does not establish guilt. ([Media Indonesia, 3 November 2026](https://mediaindonesia.com/politik-dan-hukum/951908/polri-tetapkan-listyo-sigit-ahrie-sonta-dan-eko-hadi-tersangka-penyadapan-presiden-prabowo))
 
-## Foreign relations is the largest sustained theme
+**Status checked 5 December 2026.** CNN Indonesia reported on 2 December that he remained a suspect in detention while the police investigation continued. The same report says the investigation had been widened into an alleged treason (*makar*) case in which six police officers, including him, were named suspects, and that the police had dismissed him from the force (*pemberhentian tidak dengan hormat*) after an ethics hearing. As of the 5 December check, the cited reports showed that no court had ruled on the allegation. ([CNN Indonesia, 2 December 2026](https://www.cnnindonesia.com/nasional/20261202063950-12-1433914/update-kasus-makar-ajudan-jokowi-diperiksa-listyo-tulis-surat))
 
-The final 111 model-generated topics were grouped into 17 readable themes.
-Foreign relations and state visits is the largest, with 8,273 records or 19.0%
-of the assigned set. Cabinet, appointments and protocol follows at 11.8%. No other
-theme reaches 12%.
+His name also contains the standalone word `prabowo`. Excluding every headline that qualified only through his name or Angga Raka Prabowo’s removes 24 of the 417 wiretapping articles, and law enforcement is still 1.45 times its earlier level (95% interval 1.08 to 2.01). The other ratios are unchanged (table, last column).
 
-![Documents by model-assigned theme](assets/prabowo/theme_size_bar.png)
+## Foreign relations is the largest theme
 
-The UMAP view below comes from an earlier 121-topic projection of the same
-59,197 records. The published analysis later consolidated that fit to 111
-reported topics, so the scatter is retained as a visual diagnostic rather than
-a count of the final topic inventory. Each point is a record; grey points are
-the 15,697-record outlier class. Distance in this two-dimensional projection is
-suggestive, not proof that two themes are distinct.
+Of the 51,188 assigned articles, foreign relations and state visits had 9,084 (17.7%), the largest of 17 themes. Party politics and public opinion accounts for 6,091 assigned articles (11.9%), followed by cabinet, appointments and protocol with 5,873 (11.5%). The themes group the 140 topics of the main model run, which all figures show.
 
-![UMAP projection from the earlier 121-topic fit](assets/prabowo/umap_scatter.png)
+![All 17 themes ranked by share of the 51,188 assigned articles. Foreign relations and state visits is the largest, at 9,084 articles (17.7%); party politics and cabinet coverage follow close together.](assets/prabowo/theme_size_bar.png)
 
-The result is broad rather than tied to one diplomatic counterpart. The
-underlying topics include Palestine, Russia, China, France, India, Japan, Korea,
-the Gulf states, ASEAN, the European Union, Brazil, and Turkiye.
+The lead held across model runs. Foreign relations ranked first by size in the main model run and in five other model runs; party politics ranked second or third, and cabinet second to fourth. On the constant panel, foreign relations held 18.9% of assigned articles (95% confidence interval 17.3% to 20.9%) and ranked first in every resample. The boundaries of individual topics were only moderately stable ([Method notes](#method-notes) gives the agreement scores).
 
-Foreign-relations coverage is also spread more evenly through the study window
-than cabinet coverage. Its busiest month contains 733 assigned records, 1.94
-times its median month. Cabinet coverage reaches 1,050 records in October 2024,
-6.91 times its median, because the inauguration and cabinet announcement fell in
-that partial month.
+## The leading theme depends on how succession coverage is classified
 
-![Monthly volume for six themes](assets/prabowo/theme_trendline.png)
+We read the 230 articles about nominating a replacement vice president and placed them under party politics, along with assessments of the administration’s first and second years, which the automatic method had put under fiscal policy, and reports on student and public demonstrations. Gibran Rakabuming Raka’s resignation, the court disputes over his diploma and talk of impeachment before it, and the nomination of his replacement make up 363 of the theme’s 932 panel articles in the extension set. Counted that way, party politics leads the extension set.
 
-For the six themes in the chart, observed lag-one autocorrelation ranges from
--0.13 to +0.05. That provides little evidence of month-to-month persistence in
-this window; it does not prove that one month contains no information about the
-next. The chart uses monthly buckets because coarser quarters would conceal the
-short cabinet and food-policy peaks.
+Cabinet appointments is also a plausible category for the nominations; then party politics, energy and cabinet each hold 13% to 14% of the extension set’s assigned articles, with energy marginally ahead. If the assessments also return to fiscal policy, party politics falls below foreign relations.
 
-Two sources also arrive in bursts rather than across the full period.
-Wartaekonomi contributes 1,761 records on 96 distinct days, while Jawapos
-contributes 706 across 170 days. Their absence in other months is a retrieval
-pattern, not evidence that news volume disappeared. Any time-series use of this
-corpus should exclude or explicitly account for such intermittent sources.
+| Assignment | Party politics, Aug to Nov vs earlier (95% interval) | Party politics, share of the extension set’s assigned articles | Foreign relations, same share |
+|---|---:|---:|---:|
+| As assigned: nomination under party politics | 1.49 (1.21 to 1.90) | 17.7% (14.5% to 21.3%) | 12.0% (10.1% to 13.9%) |
+| Nomination as cabinet coverage | 1.15 (0.98 to 1.38) | 13% to 14% | 12.0% |
+| Nomination as cabinet, assessments as fiscal policy | 1.02 (0.86 to 1.25) | 604 (11.5%) | 628 (12.0%) |
 
-The topic partition deserves similar restraint. It is one plausible grouping of
-a broad corpus, not a definitive taxonomy of the presidency. The fit has no
-measured cross-seed stability, and a small change to the records could move topic
-boundaries. That uncertainty is why the analysis keeps 111 topics instead of
-compressing them into a deceptively tidy dozen.
+With the nomination counted as cabinet coverage, the interval for the rise in party politics also includes 1.
 
-## Most records receive a neutral label
+## What else news-watch can extract
 
-Across all 59,197 records, the sentiment model assigns **29,963 neutral labels
-(50.6%), 17,759 positive (30.0%), and 11,475 negative (19.4%)**. Meeting
-readouts, appointments, and protocol stories make up much of the collection, so
-a large neutral share is unsurprising.
+The sections below are worked examples for developers: what news-watch’s tone, name and place extraction return for the same articles, with their limits.
 
-Law enforcement, corruption and the judiciary stands apart. It is the only theme
-where negative is the plurality label, at 44.9%, and it has the lowest mean score
-at -0.30. The next-lowest displayed mean is -0.08 for labour, wages and welfare.
-This makes law enforcement the strongest negative outlier. It does not mean that
-this theme contains most of the corpus's negative records.
+### Tone: neutral labels lead, and law enforcement has the lowest score
 
-![Model-assigned sentiment by theme](assets/prabowo/topic_sentiment_diverging.png)
+Across all 71,015 articles, the classifier labelled 36,629 neutral (51.6%), 20,344 positive (28.6%) and 14,042 negative (19.8%). A language model (the "reader") read a stratified sample of 300 earlier articles and also placed neutral first, at an estimated 53.7% (95% interval 47.6% to 59.4%), so it is unclear whether neutral labels are a majority. In a later sample of 150 extension articles, the reader’s neutral share of 41.8% (33.9% to 49.3%) excludes the 56.3% the classifier labelled neutral, so on the new articles the classifier calls more articles neutral than the reader does. The reader’s labels are model-based, not human-coded ([How reliable is the tone measure?](#how-reliable-is-the-tone-measure)).
 
-The positive end needs more caution than the negative one. Religion, ceremony
-and commemoration has the highest mean at +0.33, followed by foreign relations at
-+0.25. Both contain a great deal of polite protocol language: greetings,
-congratulations, arrivals, and departures. A classifier trained on Indonesian
-comments and reviews can read that register as positive even when a news report
-is simply formal.
+Law enforcement is the only theme in which negative labels lead, with 1,657 of its 3,415 articles (48.5%). In the reader’s labels for 28 law-enforcement articles, the interval for negative tone’s lead over the next category included zero, so which tone led there is uncertain.
 
-For that reason, sentiment here means model-assigned language tone in the title
-and retained article text. It does not measure approval, stance, truth,
-factuality, or policy effectiveness. Long records were also truncated from the
-right at 512 model tokens, which gives the title and opening paragraphs more
-weight. The exact model and settings are listed under [Method in brief](#method-in-brief).
+![Negative, neutral and positive classifier labels as shares within each of the 17 themes. Law enforcement, in full colour at the top, is the only theme where negative labels lead; the other themes are muted.](assets/prabowo/topic_sentiment_diverging.png)
 
-## In the selected groups, business names overlap more strongly
+The classifier’s score is each article’s positive probability minus its negative probability. Law enforcement had the lowest mean, also when every theme was compared using the same mix of outlets. Greetings and formal language can raise its scores, which measure neither editorial stance nor public approval.
 
-The person co-mention network asks which names occur in the same retrieved
-records. It does not infer personal relationships. This is an exploratory,
-descriptive comparison between two selected groups, not a representative sample
-of business figures or politicians. Eight business figures have a mean Jaccard
-overlap of **0.389 across 28 retained edges**. Seven senior politicians have a
-mean of **0.089 across eight retained edges**.
+### People
 
-Jaccard measures how strongly two names' sets of records overlap after accounting
-for how often each name appears. The roughly fourfold difference is therefore a
-difference in normalized co-coverage, not raw mention frequency.
+With Prabowo Subianto and single-word names excluded, Joko Widodo, Gibran Rakabuming Raka and Teddy Indra Wijaya are named most often, and their article ranges overlap.
 
-![Person co-mention network](assets/prabowo/person_comention_network.png)
+![The ten most-named people after excluding Prabowo Subianto and single-word names, each drawn as a bar from the lower to the upper limit of its article range and ordered by the lower limit. The ranges of Joko Widodo, Gibran Rakabuming Raka and Teddy Indra Wijaya overlap; Bahlil Lahadalia and Sufmi Dasco Ahmad close the list.](assets/prabowo/person_top_bar.png)
 
-The business group consists of Anthony Salim, Boy Thohir, Prajogo Pangestu,
-Sugianto Kusuma, Franky Widjaja, James Riady, Dato Sri Tahir, and Tomy Winata.
-The political group contains Prabowo, Joko Widodo, Gibran Rakabuming Raka,
-Megawati Soekarnoputri, Muhaimin Iskandar, Puan Maharani, and Ahmad Muzani. The
-strongest political edge, Gibran with Joko Widodo at 0.160, remains below the
-weakest business edge in this comparison.
+Article counts for people and places, in the charts and in the network, are *disclosure ranges*, not confidence intervals. Each range holds the current count and every value an earlier edition printed, with an upper limit at least 10 above each, so comparing editions cannot show how many articles were added. Both charts are ordered by the lower limit, not by exact count.
 
-The most plausible reading concerns the shape of coverage. Business figures tend
-to appear together in a smaller set of investment and appointment stories.
-Politicians appear across many unrelated stories and therefore share a smaller
-fraction of their respective record sets. Co-mention alone says nothing about
-influence, endorsement, coordination, or personal affinity.
+The extractor merges known name variants before counting. Ambiguous names and unrecognised aliases can still split one person across entries or join different people.
 
-Six of the 15 strongest original edges joined one person to an alias, including
-`Cak Imin` with `Muhaimin Iskandar`, `Gus Ipul` with `Saifullah Yusuf`, and `Gus
-Yahya` with `Yahya Cholil Staquf`. Resolving all six pairs reduced the graph from
-237 nodes and 479 edges to 230 nodes and 473 edges. This matters because `Gus`
-and `Cak` prefix nicknames rather than formal names, so a simple prefix rule
-misses them.
+### Places
 
-The query itself also shapes the ranking. Prabowo appears in 98.8% of records and
-accounts for 331,466 of 777,979 person mentions. His rank measures the query
-rather than his prominence, so the ranking below excludes him. Joko Widodo then
-leads at 5,833 records, or 9.9%, followed by Gibran, Teddy Indra Wijaya, Prasetyo
-Hadi, and Donald Trump. These are automated extractions, not measures of
-political importance.
+After Jakarta and Aceh, every place in the top ten is abroad. Jakarta leads the place ranking, with 1,600–2,099 articles.
 
-![Most-mentioned people after excluding the query term](assets/prabowo/person_top_bar.png)
+![The ten places with the most articles containing a qualifying phrase, ordered by the lower limit of each article range. Jakarta comes first, followed by Aceh; the other eight, starting with Russia, are abroad, and six places start at 150.](assets/prabowo/place_top_bar.png)
 
-The location extraction supplies a second view of the corpus. Jakarta leads at
-1,681 records, followed by Aceh, Russia, India, and China. Eight of the ten most
-frequent extracted locations are foreign. The ranking mixes places where events
-occurred with places mentioned in diplomacy: Aceh reflects the December 2025
-Sumatra flood response, while Russia, India, and China often appear in state-visit
-coverage. The NER model extracts strings rather than verified event geographies,
-so this chart cannot establish where every article's event took place.
+A place qualifies only after *di*, *ke* or *dari* in a sentence containing an activity or event term, so it may be a destination or a point of departure, not a verified event site. The chart combines *Tiongkok* and *China*; Beijing keeps its city label, so an article can appear under both. “America (unspecified)” is *Amerika* where the text does not specify the United States.
 
-![Most-mentioned extracted locations](assets/prabowo/place_top_bar.png)
+### People named together
 
-## Event-driven stories form the clearest clusters
+[Explore which people appeared in the same articles](assets/prabowo/person_comention_network.svg). The network is a lookup, not a finding: it draws all 125 names in the largest connected group, and hovering over a name shows its article range. It shows who appears together, not how often.
 
-The similarity network reveals structure below the broad theme labels.
-Event-driven coverage forms the cleanest clusters: trade and tariffs, disasters,
-party politics, and cabinet stories account for 98% to 100% of their respective
-displayed components. Broader policy coverage is less cohesive. The largest
-displayed component is only 58% fiscal policy and macroeconomy, while law
-enforcement divides into two disconnected components. Broad themes can
-therefore contain separate story cycles, while discrete events generate
-unusually similar reporting across records.
+A line of one width joins every pair that shares at least five articles with a Jaccard overlap of at least 0.05.
 
-![Seven displayed document-similarity components](assets/prabowo/document_similarity_network.png)
+## Coverage and limits
 
-The figure omits three components above the 400-record panel cap and reports them
-in its caption. The graph links up to three nearest neighbours at cosine
-similarity 0.90 or higher. It contains 27,354 active records and 33,555 edges;
-31,843 records are isolated. Because this graph and BERTopic share the corpus
-and embedding pipeline, the comparison is an internal structural check, not
-independent validation.
+### What a headline search captures
 
-## How incomplete is the retrieval?
+A *search result* is one raw hit returned by a search, before any checks or duplicate removal. An *article* is a search result that passed this study’s checks and remained after duplicate links and titles were removed. An *outlet* is a news publisher. Here the checks are the date window, a headline containing `prabowo`, a body of at least 200 characters and a language check.
 
-No single number can measure recall across all 53 contributing sources because
-most portals do not expose an exhaustive date index. I used two narrower checks
-instead.
+The corpus describes what those searches retrieved: a theme’s prominence depends both on what editors put in headlines and on how much of each outlet’s archive its search exposed. The archive check flagged 35 of the 56 outlets in the extension, most because their search archive reaches back only a few weeks, so August to October is thin. Monthly totals across all 56 outlets therefore measure how much each search retrieved, not how coverage changed, and every comparison over time uses the *constant panel*: 12 outlets that each contributed at least one article in all 26 months and passed the archive check ([Method notes](#method-notes) lists them and the check). An included outlet can still be incomplete, as Kompas shows below.
 
-Kompas does have a date index. On ten days sampled across the study window, that
-index listed 239 articles whose titles matched the corpus rule. The corpus
-contained 235, or 98.3%. This result applies only to Kompas and those ten sampled
-days. Three of the four misses were opinion columns, suggesting that its search
-surface may return commentary less reliably than news.
+Because the rule matches the standalone word `prabowo` in any case, a headline naming Listyo Sigit Prabowo or Angga Raka Prabowo qualifies even if it says nothing about the president. In 145 articles, one of their names supplied the only standalone `prabowo` in the headline. They stay in the corpus; the [period comparison](#after-july-2026-foreign-relations-fell-and-three-themes-rose) shows what removing them changes.
 
-A second audit re-ran searches from **1 July to 14 August 2026** using `prabowo
-subianto`, `presiden prabowo`, and `kepala negara`. After applying the same
-gates, 255 underlying articles were absent from the main corpus, a 4.06% omission
-rate within that audit window. If 55 records with already-covered normalized
-titles but different URLs count as misses, the rate rises to 4.90%.
+The headline rule also misses articles that mention the president only in the body. A coverage audit of the 17 August 2026 build found 29,850 such search results among 91,218 in the date window; 2,318 of them named a flagship programme in the headline, and 15,926 came from Metro TV (the cause was not established). A search for the programme itself would find some of that coverage.
 
-That range is a window-specific lower bound, not an estimate of corpus-wide
-recall. Both collections used the same scrapers against the same sites, so they
-can share blind spots. Failure also varies by source and keyword.
+### Monthly coverage on the panel
 
-Source shares are even less comparable. Kompas accounts for 26.2% of the corpus
-because its date-partitioned archive allowed collection close to completeness.
-Other national portals expose short RSS windows, capped result sets, or search
-pages that cannot be paged deeply. Their smaller shares do not show that they
-published less.
+The figure shows the panel’s monthly counts behind the period comparison, with August to November 2026 shaded.
 
-Use this corpus to study the retrieved language and themes, with adjustments for
-bursty sources when working over time. Do not use it to rank portals by how much
-they covered Prabowo.
+![Monthly assigned articles from the 12-outlet constant panel for foreign relations, energy, law enforcement, party politics and cabinet coverage, on a common scale, with August to November 2026 shaded. Energy peaks in August 2026, law enforcement jumps in November 2026, party politics climbs in the final months and cabinet coverage peaks in the opening month.](assets/prabowo/theme_trendline.png)
 
-## What the articles show
+Cabinet coverage’s busiest month was October 2024, and it remained the peak in every resample and every model run, although only 12 days of that month fall in the window.
 
-The clearest pattern is sustained attention to foreign relations. It is the
-largest final model-assigned theme without depending on one isolated month, and
-the location extraction gives a compatible but provisional view. Much of the
-corpus is formal and receives a neutral sentiment label, while law enforcement
-and the judiciary is the distinct negative outlier. The person and document
-networks show two more structures: business names recur in tightly overlapping
-stories, and broad themes can contain separate story clusters.
+### How much did the searches miss?
 
-Each result describes a bounded collection. Headlines must name Prabowo,
-retrieval depends on what each portal exposes, more than a quarter of records
-remain outside the topic model, and the sentiment labels carry a domain mismatch.
-These findings apply only within those limits.
+Kompas counts are lower bounds in both periods. Kompas contributed 17,057 of the 71,015 articles (24.0%): 15,527 of the 59,564 articles to 17 August (26.1%) and 1,530 of the 11,451 extension articles (13.4%). Its search reads at most 38 pages of each seven-day window, and a probe in December 2026 found that 27 of the 96 weeks to 17 August and 8 of the 16 extension weeks reached that limit, leaving an estimated 10.8% and 26.2% of the site’s search results unread. Unread search results include items that might have failed the study’s checks. The probe read the site’s current index, which may differ from the index at collection time.
 
-## Method in brief
+Outlet shares reflect archive access as well as editorial coverage, so they cannot show which outlet published the most about Prabowo: Warta Ekonomi’s 4,067 articles span just 186 publication days.
 
-After schema and date checks, records had to contain `prabowo` in the title,
-have a unique link and normalized title, include at least 200 body characters,
-and pass an Indonesian-language heuristic. The shortest rejected body was the
-six-character byline `VIVA -`.
+Two audits checked coverage of the 17 August 2026 build; neither was repeated for the extension. Against the Kompas date index on ten sampled publication days, the corpus contained at least 98% of the indexed articles meeting the headline rule (95% interval 96.6% to 99.5%). Only Kompas had an independent reference set.
 
-Topic embeddings came from
-`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`. BERTopic used
-`min_cluster_size=120` and seed 42. The final reported inventory contains 111
-topics plus an outlier class, grouped by the analyst into 17 themes. The retained
-UMAP image visualizes an earlier 121-topic projection over the same corpus; it is
-not the source of the final topic count. No cross-seed stability study was run.
+The second, an alternate-keyword search over 1 July to 14 August 2026, found 248 additional URLs whose normalised titles were absent from the corpus. It used the same portals and scrapers, so articles that both searches missed remain uncounted.
 
-Sentiment used
-`w11wo/indonesian-roberta-base-sentiment-classifier` at revision
-`ac452dcb0f4966130bba44f4ee0013bb5d52c282`. Its input was the title followed by
-the body, right-truncated at 512 model tokens. Person extraction used
-`cahya/bert-base-indonesian-NER` at revision
-`a3a3fa494cf7555ef87f446af5e826de3ed181c0`, with a 0.4 score threshold. A
-network edge required at least five shared records and Jaccard overlap of 0.05.
+## Method notes
 
-The collection process also changed the software. The first attempt returned
-16,909 usable records and a source distribution distorted by four defects. Some
-sites repeated a page indefinitely, some extraction rules harvested unrelated
-page links, two scrapers cut an unordered set to 20 links, and Kompas's capped
-search looked complete when it was not. The fixes stopped stale pagination,
-scoped extraction to result containers, removed the arbitrary set cut, and
-partitioned Kompas searches by date.
+The figures and analyses use the 30 November 2026 build (ordered-link SHA-256 prefix `06855d92`). Its first 59,564 articles are the 17 August 2026 build (prefix `daf667b7`), unchanged.
 
-The analysis uses the fixed reference run ending on 14 August 2026, collected
-with `news-watch` v1.2.5. Retrieval-audit counts and the 16,909-record pre-fix
-collection came from separate diagnostic runs. Software DOI:
-[10.5281/zenodo.14908389](https://doi.org/10.5281/zenodo.14908389). When quoting
-an article, cite the publisher, title, publication date, and URL. The corpus
-record is a pointer, not the source of record.
+- **Constant panel.** The 12 outlets are Detik, Harian Jogja, JPNN, Kompas, Kontan, Media Indonesia, Metro TV, Niaga Asia, NusaBali, RMOL, Suara Merdeka and VIVA, with 61,087 articles (86.0%). The archive check flagged an outlet when a month from August to November had no articles or fell below a quarter of the outlet’s own June and July average, whatever the reason for the fall.
+- **Topics.** BERTopic used multilingual MiniLM embeddings (`paraphrase-multilingual-MiniLM-L12-v2`), minimum cluster size 120 and seed 42 on all 71,015 articles. Of the 140 topics, 120 inherited a theme from articles they shared with the 17 August model, and 20 were assigned after reading their terms and articles.
+- **Topic stability.** Counting unassigned articles as one group, the five other model runs agreed with each other at a mean adjusted Rand index (ARI; 1 = identical groupings) of 0.641 (range 0.600 to 0.675). A model run on a random 99% of articles scored 0.579 against the main model run, below the 0.60 floor set in advance, and 0.888 on the articles both runs assigned to a topic. A saved topic was stable if, in at least four of the five other model runs, its match had similar vocabulary (cosine similarity ≥0.70) and a membership Jaccard overlap of at least 0.50: 119 of the 140 saved topics, with 44,292 articles in the main model run, or 62.4% of the full corpus.
+- **Sentiment.** The Indonesian RoBERTa classifier (`w11wo/indonesian-roberta-base-sentiment-classifier`) read the title followed by the body, cut from the right at 512 model tokens. For longer stories, this gives the opening more weight.
+- **Tone reader.** The reader was Qwen2.5-7B-Instruct, a four-bit build run locally on the full title and body. A second, hosted model saw only the reader's anonymised English notes, never the article text. The two models share evidence, so they are not independent annotators.
+- **Entities.** Body text was processed with `cahya/bert-base-indonesian-NER` at a minimum score of 0.40. A person needed two name tokens and at least 25 articles to enter the network.
+
+### How reliable is the tone measure?
+
+On the earlier sample a second model reviewed the reader’s labels; the extension sample was drawn by month and label. The table measures agreement with the classifier by Cohen’s κ (agreement beyond chance; 0 = chance, 1 = perfect) and macro-F1 (the average of the per-label F1 scores).
+
+| Sample and reference labels | Articles | Cohen’s κ (95% interval) | Macro-F1 (95% interval) |
+|---|---:|---:|---:|
+| Earlier sample, after the second model’s review | 300 | 0.346 (0.249 to 0.437) | 0.590 (0.529 to 0.648) |
+| Earlier sample, reader’s own labels | 300 | 0.362 (0.271 to 0.450) | 0.587 (0.528 to 0.645) |
+| Extension sample, reader’s own labels | 150 | 0.402 (0.292 to 0.514) | 0.609 (0.535 to 0.685) |
+
+The agreement intervals for the two samples overlap; they reflect sampling uncertainty with both sets of labels held fixed.
+
+## Reproduce with news-watch
+
+### Try a new search
+
+This command requests one page of results from Mongabay Indonesia’s public article API. It is a starting point, not a replay of the collection behind this page; [Historical collection command](#historical-collection-command) describes that. [Mongabay Indonesia’s guidance on article use](https://mongabay.co.id/pertanyaan-paling-sering-diajukan/)
+
+```bash
+uv run newswatch --method search --keywords prabowo --start_date 2024-10-20 \
+  --scrapers mongabay --max-pages 1 --scraper-timeout 60 \
+  --max-concurrent-scrapers 1 --output_format jsonl --output_path prabowo-mongabay.jsonl
+```
+
+### Historical collection command
+
+For the corpus to 17 August 2026, the driver ran this command once per ordinary batch, on development code after version 1.2.5 ([release history](changelog.md)). `BATCH_SOURCES` held that batch’s comma-separated outlet list and `BATCH_FILE` its JSONL output. The batches included Kompas. Top-ups ran separately.
+
+```bash
+uv run newswatch --method search --keywords prabowo \
+  --start_date 2024-10-20 --daterange 2024-10-20/2026-08-17 \
+  --scrapers "$BATCH_SOURCES" --scraper-timeout 600 --max-pages 1000 \
+  --max-concurrent-scrapers 3 --output_format jsonl --output_path "$BATCH_FILE" --progress
+```
+
+There is no CLI command for the extension. Its driver called the version 1.3.0 scrapers directly, one outlet per job, with the keyword `prabowo`, a start date of 17 August 2026 and at most 1,000 result pages. Search results published after 30 November were dropped, and the same checks ran with the earlier links and titles already counted as seen.
+
+## How this differs from the MBG study
+
+The [MBG case study](use-case-mbg.md) uses different settings, so numbers on the two pages cannot be compared directly. [That page lists the differences](use-case-mbg.md#how-this-differs-from-the-prabowo-study).
+
+## How to cite
+
+**This guide.**
+
+```bibtex
+@misc{mabruri_usecase_prabowo_2026,
+  author       = {Okky Mabruri},
+  title        = {Use case Prabowo: What headlines containing 'Prabowo' covered,
+                  October 2024 to November 2026},
+  year         = {2026},
+  howpublished = {news-watch documentation, revised 5 December 2026},
+  url          = {https://github.com/okkymabruri/news-watch/blob/main/docs/use-case-prabowo.md}
+}
+```
+
+**Software.** The repository’s citation file identifies release 1.3.0 and DOI [10.5281/zenodo.14908389](https://doi.org/10.5281/zenodo.14908389).
+
+```bibtex
+@software{mabruri_newswatch,
+  author    = {Okky Mabruri},
+  title     = {news-watch},
+  version   = {1.3.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.14908389}
+}
+```
+
+**News articles.** Copyright in the source articles stays with their rights holders. When quoting an article, cite the publisher, author, title, publication date and URL.
